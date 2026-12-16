@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THANAWeya Voice | Your Voice. Your Story. Your Impact.</title>
+
+  <!-- Google Fonts: Cairo (Arabic) & Plus Jakarta Sans + Inter (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F8FAFC',
+            midnightInk: '#0A0F1D',
+            slateBody: '#475569',
+            primaryBlue: '#00AEEF',
+            electricBlue: '#1677FF',
+            accentOrange: '#FF8A32',
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            jakarta: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- External Stylesheet (File 2: styles.css) -->
+  <link rel="stylesheet" href="styles.css?v=cinematic-dark-3" />
+</head>
+<body class="bg-alabaster text-midnightInk selection:bg-electricBlue/15 selection:text-electricBlue" style="background:#07111f!important;color:#eef5ff!important;">
+
+  <!-- FULL-SCREEN PAGE WRAPPER -->
+  <div class="relative min-h-screen w-full flex flex-col justify-between overflow-hidden" style="background:radial-gradient(circle at 12% 8%,rgba(22,119,255,.16),transparent 30%),radial-gradient(circle at 86% 18%,rgba(255,138,50,.08),transparent 24%),#07111f!important;">
+
+    <!-- ==================================================== -->
+    <!-- BACKGROUND LAYER: DYNAMIC LIGHT AURAS & SOUND WAVES  -->
+    <!-- ==================================================== -->
+    <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute inset-0 editorial-grid"></div>
+
+      <div
+        id="cursorSpotlight"
+        class="hidden md:block absolute w-[680px] h-[680px] rounded-full -translate-x-1/2 -translate-y-1/2 transition-transform duration-300 ease-out"
+        style="
+          left: 50%;
+          top: 45%;
+          background: radial-gradient(circle, rgba(0, 174, 239, 0.11) 0%, rgba(255, 138, 50, 0.07) 38%, rgba(255, 255, 255, 0) 70%);
+        "
+      ></div>
+
+      <div
+        class="light-aura-blue absolute top-[38%] left-[62%] w-[520px] h-[520px] sm:w-[760px] sm:h-[760px] rounded-full blur-3xl"
+      ></div>
+      <div
+        class="light-aura-orange absolute top-[58%] left-[36%] w-[460px] h-[460px] sm:w-[680px] sm:h-[680px] rounded-full blur-3xl"
+      ></div>
+
+      <div
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] sm:w-[620px] sm:h-[620px] lg:w-[820px] lg:h-[820px] rounded-full border border-midnightInk/[0.04]"
+      ></div>
+      <div
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] sm:w-[880px] sm:h-[880px] lg:w-[1140px] lg:h-[1140px] rounded-full border border-electricBlue/[0.06]"
+      ></div>
+
+      <canvas id="lightAcousticCanvas" class="absolute inset-0 w-full h-full"></canvas>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- TOP NAVBAR: LIGHT GLASSMORPHISM                      -->
+    <!-- ==================================================== -->
+    <header class="anim-nav sticky top-0 z-30 w-full nav-light-glass">
+      <nav
+        dir="ltr"
+        class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between"
+        aria-label="Main Navigation"
+      >
+        <!-- LEFT: Brand Name + Animated Equalizer Icon -->
+        <a
+          href="#home"
+          class="group flex items-center gap-3.5 focus:outline-none"
+          title="THANAWeya Voice"
+        >
+          <div
+            class="w-10 h-10 rounded-2xl bg-gradient-to-br from-electricBlue/10 via-primaryBlue/10 to-accentOrange/15 border border-electricBlue/20 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-300"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect class="eq-wave" x="3.5" y="8" width="2.4" height="8" rx="1.2" fill="#1677FF" />
+              <rect class="eq-wave" x="8.2" y="4" width="2.4" height="16" rx="1.2" fill="#00AEEF" />
+              <rect class="eq-wave" x="12.9" y="6.5" width="2.4" height="11" rx="1.2" fill="#1677FF" />
+              <rect class="eq-wave" x="17.6" y="8.5" width="2.4" height="7" rx="1.2" fill="#FF8A32" />
+            </svg>
+          </div>
+          <div class="flex flex-col text-left">
+            <span class="font-en text-lg sm:text-xl font-extrabold tracking-tight text-midnightInk leading-none">
+              THANAWeya
+            </span>
+            <span class="font-en text-[10px] font-semibold tracking-[0.22em] uppercase text-slateBody mt-1">
+              Voice
+            </span>
+          </div>
+        </a>
+
+        <!-- CENTER: Arabic Navigation Links (Desktop) -->
+        <ul
+          dir="rtl"
+          class="hidden md:flex items-center gap-8 lg:gap-11 text-[15px] font-bold"
+        >
+          <li>
+            <a href="#home" class="nav-item-link is-active py-1">الرئيسية</a>
+          </li>
+          <li>
+            <a href="#about" class="nav-item-link py-1">عن المنصة</a>
+          </li>
+          <li>
+            <a href="#discover" class="nav-item-link py-1">اكتشف</a>
+          </li>
+          <li>
+            <a href="#contact" class="nav-item-link py-1">تواصل معنا</a>
+          </li>
+        </ul>
+
+        <!-- RIGHT: Auth Actions (Desktop) -->
+        <div dir="rtl" class="hidden md:flex items-center gap-3 lg:gap-4">
+          <div id="guestActions" class="flex items-center gap-3 lg:gap-4">
+          <button
+            type="button"
+            onclick="window.location.href='login.html'"
+            class="px-4 py-2.5 rounded-full text-sm font-bold text-slateBody hover:text-midnightInk hover:bg-midnightInk/[0.04] transition-all duration-200 cursor-pointer"
+          >
+            تسجيل الدخول
+          </button>
+          <button
+            type="button"
+            onclick="window.location.href='login.html'"
+            class="px-6 py-2.5 rounded-full text-sm font-bold text-white bg-gradient-to-r from-electricBlue via-primaryBlue to-accentOrange shadow-[0_8px_20px_-6px_rgba(22,119,255,0.45)] hover:shadow-[0_12px_24px_-6px_rgba(255,138,50,0.45)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
+          >
+            إنشاء حساب
+          </button>
+          </div>
+
+          <div id="profileMenu" class="relative hidden">
+            <button
+              id="profileMenuButton"
+              type="button"
+              aria-haspopup="true"
+              aria-expanded="false"
+              onclick="toggleProfileMenu()"
+              class="profile-menu-button flex items-center gap-2.5 px-3 py-2 rounded-full"
+            >
+              <span id="profileAvatar" class="profile-avatar">TS</span>
+              <span id="profileNavName" class="text-sm font-extrabold text-midnightInk max-w-28 truncate"></span>
+              <svg class="w-4 h-4 text-slateBody" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="profileDropdown" class="profile-dropdown hidden">
+              <button type="button" onclick="openProfileModal('profile')">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                تعديل البيانات الشخصية
+              </button>
+              <button type="button" onclick="openProfileModal('watched')">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14m-11 3V7a2 2 0 012-2h7a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2z"/></svg>
+                البودكاستات اللي شفتها
+              </button>
+              <button type="button" onclick="openProfileModal('saved')">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-4-7 4V5z"/></svg>
+                البودكاستات المحفوظة
+              </button>
+              <button type="button" onclick="logoutUser()" class="profile-logout">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                تسجيل الخروج
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobileToggle"
+          type="button"
+          aria-label="القائمة"
+          class="md:hidden p-2.5 rounded-xl bg-white border border-midnightInk/10 text-midnightInk shadow-sm"
+        >
+          <svg id="iconBars" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="iconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Mobile Dropdown Menu -->
+      <div
+        id="mobileMenu"
+        dir="rtl"
+        class="hidden md:hidden px-6 pt-4 pb-6 bg-white/95 backdrop-blur-xl border-t border-midnightInk/[0.06] shadow-lg"
+        style="background:rgba(15,31,52,.96)!important;border-color:rgba(148,163,184,.16)!important;color:#eef5ff!important;"
+      >
+        <ul class="flex flex-col gap-3 text-base font-bold text-slateBody mb-5">
+          <li><a href="#home" class="block py-2 text-midnightInk">الرئيسية</a></li>
+          <li><a href="#about" class="block py-2 hover:text-midnightInk">عن المنصة</a></li>
+          <li><a href="#discover" class="block py-2 hover:text-midnightInk">اكتشف</a></li>
+          <li><a href="#contact" class="block py-2 hover:text-midnightInk">تواصل معنا</a></li>
+        </ul>
+        <div id="mobileGuestActions" class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-midnightInk/[0.06]">
+          <button
+            type="button"
+            onclick="window.location.href='login.html'"
+            class="w-full py-3 rounded-full text-sm font-bold text-midnightInk border border-midnightInk/15 bg-alabaster"
+          >
+            تسجيل الدخول
+          </button>
+          <button
+            type="button"
+            onclick="window.location.href='login.html'"
+            class="w-full py-3 rounded-full text-sm font-bold text-white bg-gradient-to-r from-electricBlue to-accentOrange shadow-md"
+          >
+            إنشاء حساب
+          </button>
+        </div>
+        <div id="mobileProfileActions" class="hidden flex-col gap-2 pt-4 border-t border-midnightInk/[0.06]">
+          <button type="button" onclick="openProfileModal('profile')" class="mobile-profile-link">تعديل البيانات الشخصية</button>
+          <button type="button" onclick="openProfileModal('watched')" class="mobile-profile-link">البودكاستات اللي شفتها</button>
+          <button type="button" onclick="openProfileModal('saved')" class="mobile-profile-link">البودكاستات المحفوظة</button>
+          <button type="button" onclick="logoutUser()" class="mobile-profile-link text-red-600">تسجيل الخروج</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================================================== -->
+    <!-- MAIN CONTENT: HERO + ABOUT PLATFORM VIEW             -->
+    <!-- ==================================================== -->
+    <main class="relative z-20 flex-1">
+
+      <!-- VIEW 1: HERO SECTION -->
+      <section
+        id="home"
+        class="min-h-[calc(100vh-5rem)] flex flex-col items-center justify-center text-center px-5 sm:px-8 lg:px-12 max-w-5xl mx-auto py-12 sm:py-16 lg:py-20"
+      >
+        <div class="anim-badge mb-7 sm:mb-9">
+          <div class="eyebrow-pill inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accentOrange opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-gradient-to-r from-electricBlue to-accentOrange"></span>
+            </span>
+            <span class="font-en text-[11px] sm:text-xs font-bold tracking-[0.22em] sm:tracking-[0.28em] uppercase text-midnightInk/85">
+              WELCOME TO THANAWeya STUDENTS VOICE
+            </span>
+          </div>
+        </div>
+
+        <h1 class="hero-headline font-cairo font-black text-midnightInk mb-7 sm:mb-9 select-none">
+          <span class="word-mask">
+            <span class="word-reveal" style="--delay: 0.30s;">كل</span>
+          </span>
+          <span class="inline-block w-2 sm:w-3"></span>
+          <span class="word-mask">
+            <span class="word-reveal" style="--delay: 0.40s;">صوت</span>
+          </span>
+          <span class="inline-block w-2 sm:w-3"></span>
+          <span class="word-mask">
+            <span class="word-reveal" style="--delay: 0.50s;">وراه</span>
+          </span>
+          <span class="inline-block w-2 sm:w-3"></span>
+          <span class="word-mask">
+            <span class="word-reveal" style="--delay: 0.62s;">
+              <span class="story-kinetic-word">
+                حكاية.
+                <svg
+                  class="story-stroke-svg"
+                  viewBox="0 0 240 16"
+                  fill="none"
+                  preserveAspectRatio="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <defs>
+                    <linearGradient id="strokeGrad" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#1677FF" />
+                      <stop offset="50%" stop-color="#00AEEF" />
+                      <stop offset="100%" stop-color="#FF8A32" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    class="story-stroke-path"
+                    d="M4 11.5C58 4.5 168 3.5 236 12"
+                    stroke="url(#strokeGrad)"
+                    stroke-width="4.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+            </span>
+          </span>
+        </h1>
+
+        <p
+          class="anim-subtitle hero-subheadline font-cairo font-medium text-slateBody max-w-[680px] mx-auto mb-6 sm:mb-8"
+        >
+          مش مجرد بودكاست... دي مساحة لكل فكرة تستحق إنها تتسمع، ولكل شخص عنده حكاية تستحق إنها تتحكي.
+        </p>
+
+        <div class="anim-tagline flex flex-col items-center gap-2 mb-10 sm:mb-12">
+          <p class="font-en text-sm sm:text-base md:text-lg font-semibold tracking-[0.06em] text-midnightInk/80">
+            Every Voice Deserves To Be Heard.
+          </p>
+          <div class="flex items-center gap-3 text-xs font-en font-medium tracking-[0.2em] uppercase text-slateBody/75">
+            <span class="w-6 h-[1px] bg-electricBlue/40"></span>
+            <span>Your Voice. Your Story. Your Impact.</span>
+            <span class="w-6 h-[1px] bg-accentOrange/50"></span>
+          </div>
+        </div>
+
+        <div
+          class="anim-buttons flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 w-full sm:w-auto"
+        >
+          <a
+            href="#about"
+            class="btn-primary-hero w-full sm:w-auto min-w-[225px] px-8 py-4 rounded-full font-cairo font-extrabold text-base text-white flex items-center justify-center gap-3 cursor-pointer"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 18V6l11 6-11 6z" />
+            </svg>
+            <span>تعرف على المنصة</span>
+          </a>
+
+          <button
+            type="button"
+            onclick="openStoryModal()"
+            class="btn-secondary-hero w-full sm:w-auto min-w-[225px] px-8 py-4 rounded-full font-cairo font-bold text-base flex items-center justify-center gap-3 cursor-pointer"
+          >
+            <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-electricBlue to-accentOrange shadow-sm"></span>
+            <span>احكي حكايتك</span>
+          </button>
+        </div>
+        <div class="live-card mt-8 sm:mt-10 w-full max-w-[620px] text-right hidden" dir="rtl" style="background:rgba(15,31,52,.94)!important;border:1px solid rgba(148,163,184,.18)!important;color:#eef5ff!important;">
+          <div class="flex items-start sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="live-pulse-icon shrink-0" aria-hidden="true">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 9v6m4-8v10m4-13v16m4-13v10m4-8v6"/>
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="live-status-dot" aria-hidden="true"></span>
+                  <span class="text-xs font-black text-accentOrange">البث المباشر الحالي</span>
+                </div>
+                <h2 class="text-lg sm:text-xl font-black text-midnightInk truncate">البث المباشر</h2>
+              </div>
+            </div>
+            <button type="button" onclick="enterCurrentLive()" class="live-entry-btn shrink-0 px-5 sm:px-7 py-3 rounded-full font-cairo font-extrabold text-sm sm:text-base">الدخول للبث المباشر</button>
+          </div>
+        </div>
+
+        </div>
+
+        <!-- Scroll Cue to About View -->
+        <div class="anim-footer pt-12 flex flex-col items-center justify-center text-center">
+          <a
+            href="#about"
+            class="group inline-flex flex-col items-center gap-2 text-slateBody hover:text-midnightInk transition-colors duration-300"
+          >
+            <span class="font-cairo text-sm font-bold tracking-wide">
+              قصتك تبدأ بصوتك.
+            </span>
+            <div
+              class="scroll-arrow-bounce w-8 h-8 rounded-full bg-white/90 border border-midnightInk/10 shadow-sm group-hover:border-electricBlue/50 flex items-center justify-center transition-colors"
+            >
+              <svg
+                class="w-4 h-4 text-electricBlue group-hover:text-accentOrange transition-colors"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- ==================================================== -->
+      <!-- VIEW 2: ABOUT PLATFORM SECTION ("عن المنصة")          -->
+      <!-- ==================================================== -->
+      <section
+        id="about"
+        class="about-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-24 lg:py-28"
+      >
+        <div class="about-card rounded-3xl p-7 sm:p-10 lg:p-12 mb-8">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div>
+              <span class="inline-block text-xs font-en font-bold tracking-[0.2em] uppercase text-electricBlue mb-2">
+                ABOUT THE PLATFORM
+              </span>
+              <h2 class="text-3xl sm:text-4xl font-black text-midnightInk">
+                THANAWeya Voice
+              </h2>
+            </div>
+            <div class="px-4 py-2 rounded-full bg-alabaster border border-midnightInk/10 text-xs sm:text-sm font-bold text-slateBody">
+              كل صوت وراه حكاية.
+            </div>
+          </div>
+
+          <p class="text-base sm:text-lg leading-loose text-slateBody mb-5">
+            <strong class="text-midnightInk font-extrabold">THANAWeya Voice</strong> منصة بودكاست تمنح الجميع مساحة حقيقية للتعبير عن أفكارهم، ومشاركة تجاربهم وقصصهم، وإيصال أصواتهم إلى مجتمع أوسع.
+          </p>
+
+          <p class="text-base sm:text-lg leading-loose text-slateBody">
+            نجمع بين المحتوى الصوتي والحوار الهادف عبر حلقات بودكاست مسجلة وبثوث مباشرة تستضيف أشخاصًا وأصحاب تجارب وأفكار ملهمة لمناقشة قضايا حقيقية تهم المجتمع، مع إتاحة اكتشاف الحلقات والاستماع إليها ومتابعة البثوث والمواعيد القادمة وحفظ المفضلة.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <div class="about-card rounded-3xl p-7 sm:p-8 border-r-4 border-r-electricBlue">
+            <h3 class="text-xl font-extrabold text-midnightInk mb-3">رؤيتنا</h3>
+            <p class="text-slateBody leading-relaxed text-base">
+              أن نصبح مساحة شبابية مؤثرة يجد فيها كل طالب فرصة حقيقية للتعبير عن نفسه، ومشاركة تجربته، وإلهام الآخرين.
+            </p>
+          </div>
+
+          <div class="about-card rounded-3xl p-7 sm:p-8 border-r-4 border-r-accentOrange">
+            <h3 class="text-xl font-extrabold text-midnightInk mb-3">رسالتنا</h3>
+            <p class="text-slateBody leading-relaxed text-base">
+              تحويل الأفكار والقصص والتجارب الواقعية إلى محتوى صوتي هادف يترك أثرًا إيجابيًا في المجتمع.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="about-card lg:col-span-7 rounded-3xl p-7 sm:p-8">
+            <h3 class="text-xl font-extrabold text-midnightInk mb-4">محاور وموضوعات نناقشها</h3>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="topic-pill">التعليم</span>
+              <span class="topic-pill">التكنولوجيا</span>
+              <span class="topic-pill">ريادة الأعمال</span>
+              <span class="topic-pill">قصص النجاح</span>
+              <span class="topic-pill">الحياة والمجتمع</span>
+              <span class="topic-pill">التطوير الشخصي</span>
+              <span class="topic-pill">الإبداع</span>
+              <span class="topic-pill">التجارب الإنسانية</span>
+            </div>
+          </div>
+
+          <div class="about-card lg:col-span-5 rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-extrabold text-midnightInk mb-3">شعارنا</h3>
+              <p class="font-en text-lg font-extrabold text-midnightInk tracking-tight mb-1">
+                Your Voice. Your Story. Your Impact.
+              </p>
+              <p class="text-sm font-bold text-slateBody mb-6">
+                كل صوت وراه حكاية.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onclick="openStoryModal()"
+              class="btn-primary-hero w-full py-3.5 px-6 rounded-full font-cairo font-extrabold text-sm sm:text-base text-white cursor-pointer"
+            >
+              اقترح فكرتك أو شارك حكايتك
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================== -->
+      <!-- VIEW 3: PREVIOUS PODCASTS ("بودكاستات السابقة")     -->
+      <!-- ==================================================== -->
+      <section
+        id="discover"
+        class="podcasts-section max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-24"
+      >
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-9">
+          <div>
+            <span class="inline-block text-xs font-en font-bold tracking-[0.2em] uppercase text-electricBlue mb-2">
+              DISCOVER THE STORIES
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-black text-midnightInk">
+              البودكاستات السابقة
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-slateBody leading-relaxed max-w-md sm:text-left">
+            استمع لتجارب وحكايات شباب مختلفين عن مواضيع تهمنا كلنا.
+          </p>
+        </div>
+
+        <div id="podcastGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <div id="showMoreWrapper" class="hidden justify-center mt-10">
+          <button
+            type="button"
+            onclick="openPodcastsModal()"
+            class="btn-secondary-hero px-8 py-3.5 rounded-full font-cairo font-extrabold text-sm sm:text-base flex items-center justify-center gap-3 cursor-pointer"
+          >
+            عرض المزيد
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="mt-10 flex justify-center">
+          <button
+            type="button"
+            onclick="openPodcastRequestModal()"
+            class="podcast-request-btn px-7 sm:px-9 py-3.5 rounded-full font-cairo font-extrabold text-sm sm:text-base flex items-center justify-center gap-3 cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 5v14m7-7H5" />
+            </svg>
+            طلب بودكاست
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================================================== -->
+    <!-- PROFILE MODAL                                        -->
+    <!-- ==================================================== -->
+    <div
+      id="profileModal"
+      class="story-modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="profileModalTitle"
+      onclick="handleProfileBackdropClick(event)"
+    >
+      <div class="profile-modal-panel relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white">
+        <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-xl border-b border-midnightInk/[0.07] px-5 sm:px-7 py-4 sm:py-5 flex items-center justify-between gap-4">
+          <div>
+            <span class="block text-[10px] sm:text-xs font-en font-bold tracking-[0.18em] uppercase text-electricBlue mb-1">
+              YOUR ACCOUNT
+            </span>
+            <h3 id="profileModalTitle" class="text-xl sm:text-2xl font-black text-midnightInk">الملف الشخصي</h3>
+          </div>
+          <button type="button" onclick="closeProfileModal()" aria-label="إغلاق النافذة" class="shrink-0 w-10 h-10 rounded-full bg-alabaster hover:bg-midnightInk/10 text-slateBody flex items-center justify-center cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-7">
+          <div class="profile-tabs flex items-center gap-2 mb-6 overflow-x-auto">
+            <button type="button" data-profile-tab="profile" onclick="switchProfileTab('profile')">البيانات الشخصية</button>
+            <button type="button" data-profile-tab="watched" onclick="switchProfileTab('watched')">شوفتها</button>
+            <button type="button" data-profile-tab="saved" onclick="switchProfileTab('saved')">المحفوظة</button>
+          </div>
+
+          <div id="profileTabProfile" class="profile-tab-panel">
+            <form id="profileForm" onsubmit="saveProfile(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="profileName" class="block text-sm font-bold text-midnightInk mb-1.5">الاسم</label>
+                  <input id="profileName" type="text" required class="story-input" />
+                </div>
+                <div>
+                  <label for="profileAge" class="block text-sm font-bold text-midnightInk mb-1.5">العمر</label>
+                  <input id="profileAge" type="number" min="10" max="99" required class="story-input" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="profileEmail" class="block text-sm font-bold text-midnightInk mb-1.5">البريد الإلكتروني</label>
+                  <input id="profileEmail" type="email" required class="story-input" />
+                </div>
+                <div>
+                  <label for="profilePhone" class="block text-sm font-bold text-midnightInk mb-1.5">رقم الهاتف</label>
+                  <input id="profilePhone" type="tel" required class="story-input" />
+                </div>
+              </div>
+              <button type="submit" class="btn-primary-hero w-full sm:w-auto px-8 py-3.5 rounded-full font-cairo font-extrabold text-sm text-white cursor-pointer">
+                حفظ التعديلات
+              </button>
+            </form>
+          </div>
+
+          <div id="profileTabWatched" class="profile-tab-panel hidden">
+            <div id="watchedPodcastsList" class="profile-podcast-list"></div>
+          </div>
+
+          <div id="profileTabSaved" class="profile-tab-panel hidden">
+            <div id="savedPodcastsList" class="profile-podcast-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- PODCAST REQUEST MODAL                                -->
+    <!-- ==================================================== -->
+    <div
+      id="podcastRequestModal"
+      class="story-modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="podcastRequestModalTitle"
+      onclick="handlePodcastRequestBackdropClick(event)"
+    >
+      <div class="story-modal-panel relative w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-3xl p-6 sm:p-8">
+        <button
+          type="button"
+          onclick="closePodcastRequestModal()"
+          aria-label="إغلاق النافذة"
+          class="w-9 h-9 rounded-full bg-alabaster hover:bg-midnightInk/10 text-slateBody hover:text-midnightInk flex items-center justify-center transition-colors cursor-pointer float-left"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div id="podcastRequestFormContainer">
+          <span class="inline-block text-xs font-en font-bold tracking-[0.2em] uppercase text-electricBlue mb-1">
+            REQUEST A PODCAST
+          </span>
+          <h3 id="podcastRequestModalTitle" class="text-2xl sm:text-3xl font-black text-midnightInk mb-2">
+            قدم طلب بودكاست
+          </h3>
+          <p class="text-sm text-slateBody mb-6">
+            اكتب فكرة البودكاست وبياناتك، وسيتم إرسال الطلب للإدارة للمراجعة.
+          </p>
+
+          <form id="podcastRequestForm" onsubmit="handlePodcastRequestSubmit(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="requestName" class="block text-sm font-bold text-midnightInk mb-1.5">الاسم</label>
+                <input id="requestName" type="text" required placeholder="اكتب اسمك الكامل" class="story-input" />
+              </div>
+              <div>
+                <label for="requestPhone" class="block text-sm font-bold text-midnightInk mb-1.5">رقم التواصل</label>
+                <input id="requestPhone" type="tel" required placeholder="رقم الهاتف أو واتساب" class="story-input" />
+              </div>
+            </div>
+
+            <div>
+              <label for="requestPodcastTitle" class="block text-sm font-bold text-midnightInk mb-1.5">عنوان البودكاست المقترح</label>
+              <input id="requestPodcastTitle" type="text" required               placeholder="مثال: الذكاء الاصطناعي والمجتمع" class="story-input" />
+            </div>
+
+            <div>
+              <label for="requestPodcastTopic" class="block text-sm font-bold text-midnightInk mb-1.5">الفكرة والموضوع</label>
+              <textarea id="requestPodcastTopic" rows="4" required placeholder="اكتب تفاصيل الموضوع الذي تود مناقشته..." class="story-input resize-none"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="requestSpeakers" class="block text-sm font-bold text-midnightInk mb-1.5">المتحدثون المقترحون</label>
+                <input id="requestSpeakers" type="text" placeholder="اختياري" class="story-input" />
+              </div>
+              <div>
+                <label for="requestFormat" class="block text-sm font-bold text-midnightInk mb-1.5">نوع البث</label>
+                <select id="requestFormat" required class="story-input">
+                  <option value="" selected disabled>اختر النوع</option>
+                  <option value="live">بث مباشر</option>
+                  <option value="recorded">بودكاست مسجل</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row gap-3">
+              <button type="submit" class="btn-primary-hero flex-1 py-3.5 px-6 rounded-full font-cairo font-extrabold text-base text-white cursor-pointer">
+                إرسال الطلب
+              </button>
+              <button type="button" onclick="closePodcastRequestModal()" class="btn-secondary-hero py-3.5 px-6 rounded-full font-cairo font-bold text-sm cursor-pointer">
+                إلغاء
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div id="podcastRequestSuccess" class="hidden text-center py-8">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-tr from-electricBlue/15 via-primaryBlue/15 to-accentOrange/20 border border-electricBlue/25 flex items-center justify-center text-electricBlue">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <h4 class="text-2xl font-black text-midnightInk mb-3">تم إرسال طلب البودكاست</h4>
+          <p class="text-base leading-relaxed text-slateBody mb-7">تم إرسال طلبك للإدارة وسيتم التواصل معك بعد المراجعة.</p>
+          <button type="button" onclick="closePodcastRequestModal()" class="btn-primary-hero px-8 py-3 rounded-full font-cairo font-extrabold text-sm sm:text-base text-white cursor-pointer">
+            تم
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- ALL PODCASTS MODAL                                   -->
+    <!-- ==================================================== -->
+    <div
+      id="podcastsModal"
+      class="story-modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="podcastsModalTitle"
+      onclick="handlePodcastsBackdropClick(event)"
+    >
+      <div class="podcasts-modal-panel relative w-full max-w-6xl max-h-[90vh] rounded-3xl overflow-hidden">
+        <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-xl border-b border-midnightInk/[0.07] px-5 sm:px-7 py-4 sm:py-5 flex items-center justify-between gap-4">
+          <div>
+            <span class="block text-[10px] sm:text-xs font-en font-bold tracking-[0.18em] uppercase text-electricBlue mb-1">
+              ALL EPISODES
+            </span>
+            <h3 id="podcastsModalTitle" class="text-xl sm:text-2xl font-black text-midnightInk">
+              كل البودكاستات
+            </h3>
+          </div>
+          <button
+            type="button"
+            onclick="closePodcastsModal()"
+            aria-label="إغلاق النافذة"
+            class="shrink-0 w-10 h-10 rounded-full bg-alabaster hover:bg-midnightInk/10 text-slateBody hover:text-midnightInk flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="podcasts-modal-scroll p-5 sm:p-7">
+          <div id="allPodcastsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- STORY SUBMISSION MODAL ("احكي حكايتك")               -->
+    <!-- ==================================================== -->
+    <div
+      id="storyModal"
+      class="story-modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="storyModalTitle"
+      onclick="handleModalBackdropClick(event)"
+    >
+      <div class="story-modal-panel relative w-full max-w-xl rounded-3xl p-6 sm:p-8">
+        <!-- Close Button -->
+        <button
+          type="button"
+          onclick="closeStoryModal()"
+          aria-label="إغلاق النافذة"
+          class="w-9 h-9 rounded-full bg-alabaster hover:bg-midnightInk/10 text-slateBody hover:text-midnightInk flex items-center justify-center transition-colors cursor-pointer float-left"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        <!-- Form State -->
+        <div id="storyFormContainer">
+          <span class="inline-block text-xs font-en font-bold tracking-[0.2em] uppercase text-electricBlue mb-1">
+            SHARE YOUR VOICE
+          </span>
+          <h3 id="storyModalTitle" class="text-2xl sm:text-3xl font-black text-midnightInk mb-2">
+            احكي حكايتك
+          </h3>
+          <p class="text-sm text-slateBody mb-6">
+            اكتب بياناتك والموضوع اللي حابب تشاركه معانا، وهيتم إرساله للإدارة للمراجعة والتواصل معك.
+          </p>
+
+          <form id="storyForm" onsubmit="handleStorySubmit(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="senderName" class="block text-sm font-bold text-midnightInk mb-1.5">الاسم</label>
+                <input
+                  id="senderName"
+                  type="text"
+                  required
+                  placeholder="اكتب اسمك الكامل"
+                  class="story-input"
+                />
+              </div>
+
+              <div>
+                <label for="senderPhone" class="block text-sm font-bold text-midnightInk mb-1.5">الرقم</label>
+                <input
+                  id="senderPhone"
+                  type="tel"
+                  required
+                  placeholder="رقم الهاتف أو واتساب"
+                  class="story-input"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="senderEmail" class="block text-sm font-bold text-midnightInk mb-1.5">البريد الإلكتروني</label>
+                <input
+                  id="senderEmail"
+                  type="email"
+                  required
+                  placeholder="name@example.com"
+                  class="story-input"
+                />
+              </div>
+
+              <div>
+                <label for="senderAge" class="block text-sm font-bold text-midnightInk mb-1.5">السن</label>
+                <input
+                  id="senderAge"
+                  type="number"
+                  min="10"
+                  max="99"
+                  required
+                  placeholder="مثال: 17"
+                  class="story-input"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="storyTopic" class="block text-sm font-bold text-midnightInk mb-1.5">الموضوع</label>
+              <textarea
+                id="storyTopic"
+                rows="4"
+                required
+                placeholder="احكي لنا عن الموضوع أو الفكرة أو التجربة اللي عايز تشاركها..."
+                class="story-input resize-none"
+              ></textarea>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row gap-3">
+              <button
+                type="submit"
+                class="btn-primary-hero flex-1 py-3.5 px-6 rounded-full font-cairo font-extrabold text-base text-white cursor-pointer"
+              >
+                إرسال
+              </button>
+              <button
+                type="button"
+                onclick="closeStoryModal()"
+                class="btn-secondary-hero py-3.5 px-6 rounded-full font-cairo font-bold text-sm cursor-pointer"
+              >
+                إلغاء
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Welcome & Confirmation State -->
+        <div id="storySuccessContainer" class="hidden text-center py-6">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-tr from-electricBlue/15 via-primaryBlue/15 to-accentOrange/20 border border-electricBlue/25 flex items-center justify-center text-electricBlue">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+
+          <h4 id="welcomeHeading" class="text-2xl font-black text-midnightInk mb-3">
+            أهلاً بك في THANAWeya Voice!
+          </h4>
+
+          <p id="confirmationMessage" class="text-base leading-relaxed text-slateBody mb-7">
+            تم إرسال الموضوع إلى المدير وسيتم مراجعتها والتواصل معك قريبًا.
+          </p>
+
+          <button
+            type="button"
+            onclick="closeStoryModal()"
+            class="btn-primary-hero px-8 py-3 rounded-full font-cairo font-extrabold text-sm sm:text-base text-white cursor-pointer"
+          >
+            تم
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- FOOTER                                               -->
+    <!-- ==================================================== -->
+    <footer id="contact" class="relative z-20 border-t border-midnightInk/[0.06] bg-white/70 backdrop-blur-md py-6 px-5 sm:px-8" style="background:rgba(7,17,31,.96)!important;border-color:rgba(148,163,184,.14)!important;color:#eef5ff!important;">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slateBody font-semibold">
+        <span>THANAWeya Voice — كل صوت وراه حكاية.</span>
+        <span class="font-en text-xs tracking-wider">Your Voice. Your Story. Your Impact.</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Clean Light Glassmorphic Notification Toast -->
+  <div
+    id="lightToast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300"
+  >
+    <div
+      class="px-6 py-3.5 rounded-full bg-white/95 backdrop-blur-xl border border-midnightInk/10 shadow-[0_16px_36px_-8px_rgba(10,15,29,0.16)] flex items-center gap-3 text-sm font-bold text-midnightInk"
+    >
+      <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-electricBlue to-accentOrange animate-pulse"></span>
+      <span id="lightToastText"></span>
+    </div>
+  </div>
+
+  <!-- External Script (File 3: app.js) -->
+  <script src="app.js"></script>
+</body>
+</html>
