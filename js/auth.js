@@ -188,7 +188,7 @@
     let valid = true;
 
     if (!utils.isValidEmail(email)) {
-      setFieldState(emailInput, emailError, 'البريد الإلكتروني أو اسم المستخدم غير صحيح.');
+      setFieldState(emailInput, emailError, 'البريد الإلكتروني غير صحيح.');
       valid = false;
     } else setFieldState(emailInput, emailError, '');
 
