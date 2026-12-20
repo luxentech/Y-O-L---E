@@ -12,6 +12,16 @@
   const params = new URLSearchParams(window.location.search);
   const redirectTarget = params.get('redirect') === 'admin' ? 'admin' : 'index';
   const REMEMBER_KEY = 'tafra_remember_email';
+  const ADMIN_ALIAS_EMAIL = 'luxentech9@gmail.com';
+
+  function resolveLoginIdentifier(raw) {
+    const trimmed = String(raw || '').trim();
+    if (!trimmed) return '';
+    if (!trimmed.includes('@') && trimmed.toLowerCase() === 'admin') {
+      return ADMIN_ALIAS_EMAIL;
+    }
+    return trimmed.toLowerCase();
+  }
 
   const modeSwitch = document.getElementById('modeSwitch');
   const tabLogin = document.getElementById('tabLogin');
@@ -132,7 +142,7 @@
   document.getElementById('forgotPasswordBtn').addEventListener('click', async () => {
     const emailInput = document.getElementById('loginEmail');
     const emailError = document.getElementById('loginEmailError');
-    const email = emailInput.value.trim().toLowerCase();
+    const email = resolveLoginIdentifier(emailInput.value);
     clearAlert(loginAlert);
 
     if (!utils.isValidEmail(email)) {
@@ -172,12 +182,13 @@
     const passwordError = document.getElementById('loginPasswordError');
     const submitBtn = document.getElementById('loginSubmitBtn');
 
-    const email = emailInput.value.trim().toLowerCase();
+    const rawIdentifier = emailInput.value.trim();
+    const email = resolveLoginIdentifier(rawIdentifier);
     const password = passwordInput.value;
     let valid = true;
 
     if (!utils.isValidEmail(email)) {
-      setFieldState(emailInput, emailError, 'البريد الإلكتروني غير صحيح.');
+      setFieldState(emailInput, emailError, 'البريد الإلكتروني أو اسم المستخدم غير صحيح.');
       valid = false;
     } else setFieldState(emailInput, emailError, '');
 
@@ -211,7 +222,7 @@
       }
 
       if (document.getElementById('rememberMe').checked) {
-        localStorage.setItem(REMEMBER_KEY, email);
+        localStorage.setItem(REMEMBER_KEY, rawIdentifier);
       } else {
         localStorage.removeItem(REMEMBER_KEY);
       }
