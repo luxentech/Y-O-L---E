@@ -1094,3 +1094,239 @@ body.bg-alabaster .profile-podcast-row {
   font-size: 0.88rem;
   font-weight: 700;
 }
+
+/* ==========================================================================
+   Tafra (طَفْرة) Brand Harmonization & Dynamic Feature Styles
+   ========================================================================== */
+:root {
+  --tafra-teal: #00A896;
+  --tafra-teal-light: #14B8A6;
+}
+
+.tafra-nav-logo {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.tafra-footer-logo {
+  height: 58px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.tafra-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(150px, 0.8fr) minmax(150px, 0.8fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+  .tafra-toolbar {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tafra-cover-badges {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tafra-featured-badge {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #00A896, #14B8A6);
+  color: #062124;
+  font-size: 0.7rem;
+  font-weight: 900;
+}
+
+.tafra-ep-num {
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(7, 17, 31, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #e2e8f0;
+  font-size: 0.7rem;
+  font-weight: 800;
+  backdrop-filter: blur(6px);
+}
+
+.tafra-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.14);
+  border: 1px solid rgba(20, 184, 166, 0.32);
+  color: #5eead4 !important;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.podcast-save-btn.is-saved {
+  border-color: rgba(20, 184, 166, 0.6) !important;
+  background: rgba(20, 184, 166, 0.18) !important;
+  color: #5eead4 !important;
+}
+
+.tafra-partner-logo-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: rgba(7, 17, 31, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-weight: 900;
+  font-size: 1rem;
+  color: #5eead4;
+  flex-shrink: 0;
+}
+
+.tafra-partner-logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6px;
+}
+
+.tafra-tier-pill {
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.14);
+  border: 1px solid rgba(20, 184, 166, 0.3);
+  color: #5eead4 !important;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.tafra-player-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: rgba(15, 31, 52, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tafra-player-btn:hover,
+.tafra-player-btn.is-active {
+  border-color: #14B8A6;
+  background: rgba(20, 184, 166, 0.18);
+  color: #ffffff;
+}
+
+.tafra-audio-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at center, rgba(20, 184, 166, 0.2), #020617);
+}
+
+.tafra-audio-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.3;
+}
+
+.tafra-audio-logo {
+  height: 68px;
+  opacity: 0.85;
+  margin-bottom: 60px;
+}
+
+.tafra-audio-overlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.tafra-audio-badge {
+  padding: 0.28rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.2);
+  border: 1px solid rgba(20, 184, 166, 0.4);
+  color: #5eead4;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.tafra-social-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(15, 31, 52, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #dbeafe;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.tafra-social-pill:hover {
+  border-color: #14B8A6;
+  color: #5eead4;
+}
+
+.tafra-skeleton-box {
+  background: linear-gradient(90deg, rgba(30, 41, 59, 0.55) 25%, rgba(51, 65, 85, 0.55) 50%, rgba(30, 41, 59, 0.55) 75%);
+  background-size: 200% 100%;
+  animation: tafraShimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes tafraShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.topic-pill {
+  cursor: pointer;
+}
+
+.btn-primary-hero,
+.podcast-entry {
+  background: linear-gradient(135deg, #00A896 0%, #0EA5E9 65%, #1677FF 140%) !important;
+  box-shadow: 0 12px 28px -8px rgba(0, 168, 150, 0.45) !important;
+}
+
+.btn-primary-hero:hover,
+.podcast-entry:hover {
+  box-shadow: 0 16px 34px -8px rgba(20, 184, 166, 0.55) !important;
+}

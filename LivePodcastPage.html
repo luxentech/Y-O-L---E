@@ -1,96 +1,32 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>البث المباشر</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>طَفْرة | جاري التحويل...</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <meta http-equiv="refresh" content="0; url=index.html#discover" />
   <style>
-    :root{--blue:#1677ff;--cyan:#00aeef;--orange:#ff8a32;--ink:#10243b;--muted:#94a3b8;--bg:#07111f;--border:rgba(148,163,184,.16)}
-    *{box-sizing:border-box} body{margin:0;font-family:Cairo,sans-serif;color:#eef5ff;background:radial-gradient(circle at 15% 0%,rgba(22,119,255,.18),transparent 28%),radial-gradient(circle at 85% 20%,rgba(255,138,50,.10),transparent 24%),#07111f;min-height:100vh}
-    .topbar{height:72px;padding:0 max(16px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;background:rgba(7,17,31,.82);border-bottom:1px solid var(--border);backdrop-filter:blur(18px);position:sticky;top:0;z-index:20}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:900}.brand-badge{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:0 10px26px rgba(22,119,255,.28)}
-    .live-label{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;color:#fff;background:rgba(239,68,68,.16);border:1px solid rgba(248,113,113,.28);font-size:12px;font-weight:900}.live-dot{width:8px;height:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 5px rgba(239,68,68,.12);animation:livePulse 1.6s ease-in-out infinite}
-    @keyframes livePulse{50%{box-shadow:0 0 0 9px rgba(239,68,68,.05)}} 
-    .page{max-width:1180px;margin:0 auto;padding:24px 20px 48px}.video-card{overflow:hidden;position:relative;aspect-ratio:16/9;max-height:620px;border-radius:20px;background:#020617;border:1px solid rgba(148,163,184,.18);box-shadow:0 24px70px rgba(0,0,0,.38),0 0 0 1px rgba(255,255,255,.02)}
-    .video-card video{width:100%;height:100%;object-fit:contain;background:#07111f}.video-card .drive-fallback{width:100%;height:100%;border:0}
-    .video-empty{height:100%;display:grid;place-items:center;text-align:center;color:#dbeafe;padding:30px}.video-empty strong{display:block;font-size:22px;margin-bottom:8px}
-    .video-empty strong{font-size:24px}.video-card::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 80px rgba(0,0,0,.25)}
-    .layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.75fr);gap:16px;margin-top:16px}.card{background:rgba(15,31,52,.72);border:1px solid var(--border);border-radius:18px;box-shadow:0 14px40px rgba(0,0,0,.16);backdrop-filter:blur(14px)}
-    .speakers{padding:18px}.section-head h2{color:#f8fafc}.speakers-row{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}.speaker{width:min(190px,42%);text-align:center}.portrait{width:148px;height:148px;margin:0 auto;border-radius:50%;overflow:hidden;border:3px solid rgba(0,174,239,.75);background:linear-gradient(145deg,#1e293b,#0f172a);box-shadow:0 12px32px rgba(22,119,255,.20)}.speaker.guest .portrait{border-color:rgba(255,138,50,.78);box-shadow:0 12px32px rgba(255,138,50,.16)}.portrait img{width:100%;height:100%;object-fit:cover}.speaker-name{margin-top:-10px;position:relative;min-height:42px;padding:10px 12px;border-radius:999px;background:rgba(255,255,255,.98);border:1px solid rgba(148,163,184,.24);color:#10243b;font-weight:900;box-shadow:0 10px24px rgba(0,0,0,.22)}.role{margin-top:7px;color:#a8bdd2;font-size:12px;font-weight:800}
-    .comments{height:330px;padding:16px;display:flex;flex-direction:column}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.section-head h2{margin:0;font-size:15px}.count{min-width:28px;height:28px;padding:0 8px;border-radius:999px;display:grid;place-items:center;background:rgba(22,119,255,.16);color:#7dd3fc;font-size:12px;font-weight:900}
-    .comment-form{display:flex;gap:8px}.comment-form input{flex:1;min-width:0;height:42px;border:1px solid var(--border);border-radius:10px;padding:0 12px;font-family:inherit;color:#eaf2ff;background:rgba(2,6,23,.42);outline:none}.comment-form input:focus{border-color:rgba(0,174,239,.55)}.comment-form button{border:0;border-radius:10px;padding:0 15px;color:#fff;background:linear-gradient(135deg,var(--blue),var(--cyan));font-family:inherit;font-weight:800}.comments-list{flex:1;overflow-y:auto;margin-top:10px;display:flex;flex-direction:column;gap:8px}.comment{padding:9px 11px;border-radius:10px;background:rgba(2,6,23,.36);border:1px solid var(--border);font-size:13px}.comment strong{display:block;margin-bottom:2px}.comment p{margin:0;color:#b9c8da}
-    .side{display:flex;flex-direction:column;gap:12px}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.action{border:1px solid var(--border);border-radius:14px;background:rgba(15,31,52,.72);min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#eef5ff;font-family:inherit;cursor:pointer;transition:.22s}.action:hover{transform:translateY(-2px);border-color:rgba(0,174,239,.42)}.action strong{font-size:14px}.action span{font-size:11px;color:#9fb3c8;font-weight:800}.action.liked{color:#fb7185;border-color:rgba(251,113,133,.38);background:rgba(225,29,72,.10)}.action.saved{color:#fdba74;border-color:rgba(251,146,60,.38);background:rgba(234,88,12,.10)}
-    .description{padding:18px}.description p{margin:8px 0 0;color:#b9c8da;line-height:1.8;font-size:13.5px}.empty{margin:auto;color:#94a3b8;text-align:center;font-size:13px}.toast{position:fixed;z-index:50;bottom:18px;left:50%;transform:translateX(-50%) translateY(10px);padding:10px 16px;border-radius:999px;background:#fff;color:#10243b;font-size:12px;font-weight:800;opacity:0;transition:.2s}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-    .video-card,.layout,.topbar{animation:pageRise .55s cubic-bezier(.16,1,.3,1) both}.layout{animation-delay:.12s}@keyframes pageRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}.speaker{animation:speakerPop .6s cubic-bezier(.16,1,.3,1) both}.speaker:nth-child(2){animation-delay:.08s}.speaker:nth-child(3){animation-delay:.16s}@keyframes speakerPop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
-    @media(max-width:860px){.layout{grid-template-columns:1fr}.comments{height:300px}.side{order:-1}.portrait{width:126px;height:126px}.speaker{width:min(170px,44%)}}
-    @media(max-width:560px){.topbar{height:58px}.page{padding:12px}.video-card{min-height:220px}.layout{margin-top:12px}.speakers-row{gap:8px}.portrait{width:110px;height:110px}.speaker-name{font-size:13px}.actions{grid-template-columns:repeat(3,1fr)}}
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      background: #07111f;
+      color: #eef5ff;
+      font-family: 'Cairo', system-ui, sans-serif;
+      text-align: center;
+      padding: 24px;
+    }
+    a { color: #14b8a6; font-weight: 700; text-decoration: none; }
   </style>
 </head>
 <body>
-  <header class="topbar"><div class="brand"><span class="brand-badge">TV</span><span>THANAWeya Voice</span></div><span class="live-label"><span class="live-dot"></span><span id="liveStatus">البث المباشر</span></span></header>
-  <main class="page">
-    <section class="video-card" id="videoCard"></section>
-    <section class="layout">
-      <div class="card speakers"><div class="section-head"><h2>المذيع والضيوف</h2></div><div class="speakers-row" id="speakersRow"></div></div>
-      <aside class="side">
-        <div class="actions">
-          <button class="action" id="likeBtn" type="button"><strong id="likeCount">0</strong><span>إعجاب</span></button>
-          <button class="action" id="shareBtn" type="button"><strong>مشاركة</strong><span>البث</span></button>
-          <button class="action" id="saveBtn" type="button"><strong id="saveText">حفظ</strong><span>البث</span></button>
-        </div>
-        <div class="card description"><div class="section-head"><h2>الوصف</h2></div><p id="description">لا يوجد وصف.</p></div>
-      </aside>
-    </section>
-    <section class="layout" style="grid-template-columns:1fr">
-      <div class="card comments">
-        <div class="section-head"><h2>التعليقات</h2><span class="count" id="commentsCount">0</span></div>
-        <form class="comment-form" id="commentForm"><input id="commentInput" placeholder="اكتب تعليقك هنا..." required><button type="submit">إرسال</button></form>
-        <div class="comments-list" id="commentsList"><p class="empty" id="emptyComments">لا توجد تعليقات بعد</p></div>
-      </div>
-    </section>
-  </main>
-  <div class="toast" id="toast"></div>
-  <script>
-    const DB_KEY='thanaweya_sv_clean_v1';
-    function loadState(){try{return JSON.parse(localStorage.getItem(DB_KEY)||'{}')}catch{return{}}}
-    function escapeHtml(value){const el=document.createElement('span');el.textContent=value||'';return el.innerHTML}
-    function driveId(url){const value=String(url||'').trim();return value.match(/drive\.google\.com\/file\/d\/([^/?#]+)/i)?.[1]||value.match(/[?&]id=([^&#]+)/i)?.[1]||''}
-    function driveImage(url){const id=driveId(url);return id&&/drive\.google\.com/i.test(url)?`https://drive.google.com/uc?export=view&id=${id}`:url}
-    function driveVideo(url){const id=driveId(url);if(id&&/drive\.google\.com/i.test(url))return `https://drive.google.com/uc?export=view&id=${id}`;return url}
-    let state=loadState();
-    let stream=(state.liveStreams||[]).find(s=>s.status==='مباشر الآن');
-    const videoCard=document.getElementById('videoCard'),speakersRow=document.getElementById('speakersRow');
-    if(!stream){videoCard.innerHTML='<div class="video-empty"><div><strong>لا يوجد بث نشط حاليًا</strong><span>سيظهر البث هنا عند بدء البث من لوحة التحكم.</span></div></div>';document.getElementById('liveStatus').textContent='البث غير نشط'}
-    else{
-      document.title=stream.title||'البث المباشر';document.getElementById('description').textContent=stream.description||'لا يوجد وصف.';
-      if(stream.videoLink){const id=driveId(stream.videoLink);videoCard.innerHTML=id&&/drive\.google\.com/i.test(stream.videoLink)
-        ?`<iframe class="drive-fallback" src="https://drive.google.com/file/d/${id}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`
-        :`<video controls controlsList="nodownload noplaybackrate" disablePictureInPicture playsinline preload="metadata" src="${escapeHtml(stream.videoLink)}"></video>`;
-        videoCard.addEventListener('contextmenu',e=>e.preventDefault())}
-      else{videoCard.innerHTML='<div class="video-empty"><div><strong>الفيديو غير مضاف</strong><span>أضف رابط الفيديو من Google Drive في لوحة التحكم.</span></div></div>'}
-      const host={name:stream.hostName||'المذيع',image:stream.hostImage||''};
-      const guests=Array.isArray(stream.guests)?stream.guests:[];
-      speakersRow.innerHTML=[{...host,role:'المذيع'},...guests.map(g=>typeof g==='string'?{name:g,image:'',role:'ضيف الحلقة'}:{name:g.name||'ضيف',image:g.image||'',role:'ضيف الحلقة'})].map((person,index)=>`<article class="speaker ${index?'guest':''}"><div class="portrait">${person.image?`<img src="${escapeHtml(driveImage(person.image))}" alt="${escapeHtml(person.name)}">`:''}</div><div class="speaker-name">${escapeHtml(person.name)}</div><div class="role">${escapeHtml(person.role)}</div></article>`).join('');
-    }
-    let likes=stream?.likes||0,liked=false,viewers=stream?.viewers||0;
-    const likeBtn=document.getElementById('likeBtn'),likeCount=document.getElementById('likeCount');
-    likeCount.textContent=likes;
-    likeBtn.addEventListener('click',()=>{if(!stream)return;liked=!liked;likes=liked?(Number(stream.likes||0)+1):(Math.max(0,Number(stream.likes||0)-1));likeBtn.classList.toggle('liked',liked);likeBtn.setAttribute('aria-pressed',String(liked));likeCount.textContent=likes;const fresh=loadState();fresh.liveStreams=(fresh.liveStreams||[]).map(s=>s.id===stream.id?{...s,likes}:s);localStorage.setItem(DB_KEY,JSON.stringify(fresh));stream={...stream,likes}});
-    const saveBtn=document.getElementById('saveBtn'),saveText=document.getElementById('saveText');let saved=false;
-    saveBtn.addEventListener('click',()=>{if(!stream)return;saved=!saved;saveBtn.classList.toggle('saved',saved);saveText.textContent=saved?'محفوظ':'حفظ';showToast(saved?'تم حفظ البث':'تمت الإزالة من المحفوظات')});
-    document.getElementById('shareBtn').addEventListener('click',async()=>{try{await navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href);showToast('تمت مشاركة البث')}catch{showToast('تمت المشاركة')}});
-    function saveStream(patch){if(!stream)return;state=loadState();state.liveStreams=(state.liveStreams||[]).map(s=>s.id===stream.id?{...s,...patch}:s);localStorage.setItem(DB_KEY,JSON.stringify(state));stream={...stream,...patch}}
-    if(stream){const key=`live_view_${stream.id}`;if(!sessionStorage.getItem(key)){sessionStorage.setItem(key,'1');viewers+=1;saveStream({viewers})}}
-    const commentsList=document.getElementById('commentsList'),commentsCount=document.getElementById('commentsCount'),commentInput=document.getElementById('commentInput'),commentForm=document.getElementById('commentForm');
-    let comments=stream?.comments||[];commentsCount.textContent=comments.length;
-    function renderComments(){commentsList.innerHTML=comments.length?comments.slice().reverse().map(c=>`<article class="comment"><strong>${escapeHtml(c.userName||'زائر')}</strong><p>${escapeHtml(c.text||'')}</p></article>`).join(''):'<p class="empty">لا توجد تعليقات بعد</p>'}
-    renderComments();
-    commentForm.addEventListener('submit',e=>{e.preventDefault();if(!stream)return;const text=commentInput.value.trim();if(!text)return;let user=null;try{user=JSON.parse(localStorage.getItem('tsv_auth_session')||'null')}catch{}const comment={userName:user?.name||'زائر',text,createdAt:new Date().toISOString(),status:'معتمد'};comments=[...comments,comment];commentsCount.textContent=comments.length;commentInput.value='';renderComments();saveStream({comments})});
-    window.addEventListener('storage',e=>{if(e.key===DB_KEY)location.reload()});
-    let timer;function showToast(text){const toast=document.getElementById('toast');toast.textContent=text;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('show'),1800)}
-  </script>
+  <div>
+    <img src="assets/logo-mark.png" alt="طَفْرة" style="height: 54px; margin: 0 auto 14px;" />
+    <p>ميزة البث المباشر غير متاحة في المرحلة الحالية. جاري تحويلك إلى الحلقات...</p>
+    <p><a href="index.html#discover">اضغط هنا إذا لم يتم التحويل تلقائيًا</a></p>
+  </div>
+  <script>window.location.replace('index.html#discover');</script>
 </body>
 </html>

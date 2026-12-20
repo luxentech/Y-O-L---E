@@ -3,49 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THANAWeya Voice | تسجيل الدخول وإنشاء حساب</title>
+  <title>طَفْرة (Tafra) | تسجيل الدخول وإنشاء حساب</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
 
-  <!-- خطوط عربية عصرية (Cairo + IBM Plex Sans Arabic) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- =====================================================================
-       [SECTION 1: style.css] - تنسيقات الواجهة الداكنة الفاخرة (Premium Dark Mode)
-  ===================================================================== -->
   <style>
     :root {
       --bg-deep: #060913;
       --bg-navy: #0b1120;
-      --card-glass: rgba(15, 23, 42, 0.72);
-      --input-bg: rgba(9, 14, 28, 0.75);
+      --card-glass: rgba(15, 23, 42, 0.78);
+      --input-bg: rgba(9, 14, 28, 0.78);
       --input-bg-focus: rgba(15, 23, 42, 0.95);
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
       --border-glass: rgba(148, 163, 184, 0.14);
-      --border-hover: rgba(56, 189, 248, 0.35);
-      --primary: #0ea5e9;
-      --primary-glow: rgba(14, 165, 233, 0.25);
-      --accent-orange: #f97316;
+      --primary: #00a896;
+      --primary-light: #14b8a6;
+      --primary-glow: rgba(20, 184, 166, 0.25);
+      --accent-blue: #0ea5e9;
       --error: #fb7185;
       --success: #34d399;
       --radius-card: 24px;
       --radius-input: 12px;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      min-height: 100vh;
+      min-height: 100dvh;
       background-color: var(--bg-deep);
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(14, 165, 233, 0.11), transparent 42%),
-        radial-gradient(circle at 85% 85%, rgba(249, 115, 22, 0.08), transparent 40%),
+        radial-gradient(circle at 15% 15%, rgba(0, 168, 150, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 85%, rgba(14, 165, 233, 0.10), transparent 40%),
         linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
         linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-navy) 100%);
@@ -53,6 +46,7 @@
       color: var(--text-primary);
       font-family: "IBM Plex Sans Arabic", "Cairo", sans-serif;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 24px 16px;
@@ -60,24 +54,20 @@
       overflow-x: hidden;
     }
 
-    /* حاوية البطاقة المركزية الزجاجية */
     .auth-container {
       position: relative;
       width: 100%;
-      max-width: 450px;
+      max-width: 460px;
       background: var(--card-glass);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-card);
       padding: 30px 28px;
-      box-shadow:
-        0 25px 50px -12px rgba(2, 6, 23, 0.8),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+      box-shadow: 0 25px 50px -12px rgba(2, 6, 23, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
       overflow: hidden;
     }
 
-    /* شريط إضاءة علوي هادئ يعكس هوية المنصة */
     .auth-container::before {
       content: "";
       position: absolute;
@@ -85,61 +75,32 @@
       left: 15%;
       right: 15%;
       height: 2px;
-      background: linear-gradient(90deg, transparent, var(--primary), var(--accent-orange), transparent);
-      opacity: 0.85;
+      background: linear-gradient(90deg, transparent, var(--primary-light), var(--accent-blue), transparent);
+      opacity: 0.9;
     }
 
-    /* رأس البطاقة: الشعار فقط */
     .brand-header {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 11px;
-      margin-bottom: 24px;
+      gap: 10px;
+      margin-bottom: 22px;
     }
 
-    .brand-mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: rgba(14, 165, 233, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      box-shadow: 0 0 20px rgba(14, 165, 233, 0.15);
+    .brand-header a {
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      text-decoration: none;
     }
 
-    .brand-mark rect {
-      transform-origin: center;
-      animation: wavePulse 1.6s ease-in-out infinite;
+    .brand-header img {
+      height: 82px;
+      width: auto;
+      object-fit: contain;
     }
 
-    .brand-mark rect:nth-child(2) { animation-delay: 0.2s; }
-    .brand-mark rect:nth-child(3) { animation-delay: 0.4s; }
-    .brand-mark rect:nth-child(4) { animation-delay: 0.6s; }
-
-    @keyframes wavePulse {
-      0%, 100% { transform: scaleY(1); }
-      50% { transform: scaleY(0.65); }
-    }
-
-    .brand-name {
-      font-family: "Cairo", sans-serif;
-      font-weight: 800;
-      font-size: 1.08rem;
-      color: var(--text-primary);
-      letter-spacing: -0.01em;
-    }
-
-    .brand-dot {
-      background: linear-gradient(135deg, #38bdf8, var(--accent-orange));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* مبدّل التبويب المنزلق بين تسجيل الدخول وإنشاء حساب */
     .mode-switch {
       position: relative;
       display: grid;
@@ -147,7 +108,7 @@
       background: rgba(6, 9, 19, 0.75);
       padding: 4px;
       border-radius: 14px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       border: 1px solid var(--border-glass);
     }
 
@@ -157,16 +118,14 @@
       right: 4px;
       width: calc(50% - 4px);
       height: calc(100% - 8px);
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(2, 132, 199, 0.14));
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: linear-gradient(135deg, rgba(0, 168, 150, 0.24), rgba(14, 165, 233, 0.14));
+      border: 1px solid rgba(20, 184, 166, 0.4);
       border-radius: 10px;
       transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
 
-    .mode-switch[data-mode="signup"] .mode-glider {
-      transform: translateX(-100%);
-    }
+    .mode-switch[data-mode="signup"] .mode-glider { transform: translateX(-100%); }
 
     .mode-btn {
       position: relative;
@@ -183,62 +142,19 @@
       transition: color 0.25s ease;
     }
 
-    .mode-btn.active {
-      color: #38bdf8;
-    }
+    .mode-btn.active { color: #5eead4; }
 
-    /* لوحات النماذج */
-    .form-panel {
-      display: none;
-    }
+    .form-panel { display: none; }
+    .form-panel.active { display: block; animation: panelFade 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    .form-panel.active {
-      display: block;
-      animation: panelFade 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    @keyframes panelFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    @keyframes panelFade {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .panel-title {
-      font-family: "Cairo", sans-serif;
-      font-size: 1.32rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      margin-bottom: 4px;
-    }
-
-    .panel-subtitle {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      margin-bottom: 20px;
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .field-group {
-      margin-bottom: 14px;
-    }
-
-    .field-label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: #cbd5e1;
-      margin-bottom: 6px;
-    }
-
-    .input-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
+    .panel-title { font-family: "Cairo", sans-serif; font-size: 1.32rem; font-weight: 800; color: var(--text-primary); margin-bottom: 4px; }
+    .panel-subtitle { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 18px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field-group { margin-bottom: 13px; }
+    .field-label { display: block; font-size: 0.84rem; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }
+    .input-box { position: relative; display: flex; align-items: center; }
 
     .input-control {
       width: 100%;
@@ -248,33 +164,14 @@
       background: var(--input-bg);
       color: var(--text-primary);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       outline: none;
       transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
-
-    .input-control.has-toggle {
-      padding-left: 42px;
-    }
-
-    .input-control::placeholder {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
-
-    .input-control:hover {
-      border-color: rgba(148, 163, 184, 0.28);
-    }
-
-    .input-control:focus {
-      background: var(--input-bg-focus);
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-glow);
-    }
-
-    .input-control.is-invalid {
-      border-color: var(--error);
-    }
+    .input-control.has-toggle { padding-left: 42px; }
+    .input-control::placeholder { color: var(--text-muted); font-size: 0.85rem; }
+    .input-control:focus { background: var(--input-bg-focus); border-color: var(--primary-light); box-shadow: 0 0 0 3px var(--primary-glow); }
+    .input-control.is-invalid { border-color: var(--error); }
 
     .eye-toggle {
       position: absolute;
@@ -289,204 +186,94 @@
       justify-content: center;
       border-radius: 8px;
       cursor: pointer;
-      transition: color 0.2s ease, background-color 0.2s ease;
     }
+    .eye-toggle:hover { color: #5eead4; background: rgba(20, 184, 166, 0.12); }
 
-    .eye-toggle:hover {
-      color: #38bdf8;
-      background: rgba(56, 189, 248, 0.1);
-    }
+    .error-text { color: var(--error); font-size: 0.78rem; margin-top: 4px; min-height: 16px; }
 
-    .error-text {
-      color: var(--error);
-      font-size: 0.78rem;
-      margin-top: 4px;
-      min-height: 16px;
-    }
+    .strength-wrap { margin-top: 7px; }
+    .strength-segments { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .strength-seg { height: 4px; border-radius: 99px; background: rgba(148, 163, 184, 0.18); transition: background-color 0.25s ease; }
+    .strength-caption { font-size: 0.75rem; color: var(--text-secondary); margin-top: 4px; }
 
-    /* مؤشر قوة كلمة المرور المقسم لـ 4 مراحل */
-    .strength-wrap {
-      margin-top: 7px;
-    }
+    .meta-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; font-size: 0.84rem; }
+    .check-item { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: var(--text-secondary); font-size: 0.84rem; }
+    .check-item input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--primary-light); cursor: pointer; flex-shrink: 0; }
 
-    .strength-segments {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-    }
-
-    .strength-seg {
-      height: 4px;
-      border-radius: 99px;
-      background: rgba(148, 163, 184, 0.18);
-      transition: background-color 0.25s ease;
-    }
-
-    .strength-caption {
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      margin-top: 4px;
-    }
-
-    .meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 18px;
-      font-size: 0.84rem;
-    }
-
-    .check-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      color: var(--text-secondary);
-      font-size: 0.84rem;
-    }
-
-    .check-item input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--primary);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .inline-link {
-      border: none;
-      background: none;
-      color: #38bdf8;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 0;
-      transition: color 0.2s ease;
-    }
-
-    .inline-link:hover {
-      color: #7dd3fc;
-      text-decoration: underline;
-    }
+    .inline-link { border: none; background: none; color: #5eead4; font-family: inherit; font-size: 0.84rem; font-weight: 700; cursor: pointer; padding: 0; }
+    .inline-link:hover { color: #99f6e4; text-decoration: underline; }
 
     .submit-btn {
       width: 100%;
+      min-height: 46px;
       padding: 12px 16px;
       border: none;
       border-radius: var(--radius-input);
-      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      background: linear-gradient(135deg, #00a896 0%, #0ea5e9 100%);
       color: #ffffff;
       font-family: "Cairo", sans-serif;
       font-size: 0.96rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 8px 20px -6px rgba(14, 165, 233, 0.5);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px -6px rgba(0, 168, 150, 0.5);
       transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
+    .submit-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 12px 24px -6px rgba(20, 184, 166, 0.6); }
+    .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; }
 
-    .submit-btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 12px 24px -6px rgba(14, 165, 233, 0.65);
+    .btn-spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
     }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    .submit-btn:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
+    .alert-box { margin-top: 12px; padding: 11px 13px; border-radius: 10px; font-size: 0.84rem; font-weight: 600; display: none; line-height: 1.6; }
+    .alert-box.show.error { display: block; background: rgba(244, 63, 94, 0.12); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.3); }
+    .alert-box.show.success { display: block; background: rgba(16, 185, 129, 0.12); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .alert-box.show.info { display: block; background: rgba(20, 184, 166, 0.12); color: #99f6e4; border: 1px solid rgba(20, 184, 166, 0.35); }
 
-    .alert-box {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      display: none;
-    }
-
-    .alert-box.show.error {
-      display: block;
-      background: rgba(244, 63, 94, 0.12);
-      color: #fda4af;
-      border: 1px solid rgba(244, 63, 94, 0.3);
-    }
-
-    .alert-box.show.success {
-      display: block;
-      background: rgba(16, 185, 129, 0.12);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.3);
-    }
-
-    .alert-box.show.info {
-      display: block;
-      background: rgba(249, 115, 22, 0.12);
-      color: #fdba74;
-      border: 1px solid rgba(249, 115, 22, 0.3);
-    }
-
-    .card-footer-switch {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-glass);
-      text-align: center;
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-    }
+    .card-footer-switch { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-glass); text-align: center; font-size: 0.86rem; color: var(--text-secondary); }
+    .back-home-link { margin-top: 16px; font-size: 0.84rem; font-weight: 700; color: var(--text-secondary); text-decoration: none; }
+    .back-home-link:hover { color: #5eead4; }
 
     @media (max-width: 480px) {
-      .auth-container {
-        padding: 24px 18px;
-        border-radius: 18px;
-      }
-
-      .row-2 {
-        grid-template-columns: 1fr;
-        gap: 0;
-      }
+      .auth-container { padding: 24px 18px; border-radius: 18px; }
+      .row-2 { grid-template-columns: 1fr; gap: 0; }
     }
   </style>
 </head>
 <body>
-  <!-- =====================================================================
-       [SECTION 2: index.html] - هيكل واجهة الدخول وإنشاء الحساب
-  ===================================================================== -->
   <main class="auth-container" aria-label="تسجيل الدخول وإنشاء حساب">
-    <!-- شعار المنصة فقط -->
     <header class="brand-header">
-      <span class="brand-mark" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-          <rect x="4" y="9" width="2.5" height="6" rx="1.25" fill="#38bdf8" />
-          <rect x="8.75" y="5" width="2.5" height="14" rx="1.25" fill="#38bdf8" />
-          <rect x="13.5" y="7" width="2.5" height="10" rx="1.25" fill="#f97316" />
-          <rect x="18.25" y="10" width="2.5" height="4" rx="1.25" fill="#38bdf8" />
-        </svg>
-      </span>
-      <span class="brand-name">THANAWeya <span class="brand-dot">Voice</span></span>
+      <a href="index.html" title="العودة للرئيسية">
+        <img src="assets/logo.png" alt="بودكاست طَفْرة" />
+      </a>
     </header>
 
-    <!-- مبدل التبويب المنزلق -->
     <div class="mode-switch" id="modeSwitch" data-mode="login" role="tablist">
       <div class="mode-glider" aria-hidden="true"></div>
-      <button type="button" class="mode-btn active" id="tabLogin" role="tab" aria-selected="true">
-        تسجيل الدخول
-      </button>
-      <button type="button" class="mode-btn" id="tabSignup" role="tab" aria-selected="false">
-        إنشاء حساب
-      </button>
+      <button type="button" class="mode-btn active" id="tabLogin" role="tab" aria-selected="true">تسجيل الدخول</button>
+      <button type="button" class="mode-btn" id="tabSignup" role="tab" aria-selected="false">إنشاء حساب</button>
     </div>
 
-    <!-- 1. نموذج تسجيل الدخول -->
+    <!-- Login Panel -->
     <section class="form-panel active" id="loginPanel" role="tabpanel" aria-labelledby="tabLogin">
-      <h1 class="panel-title">أهلًا بعودتك!</h1>
-      <p class="panel-subtitle">سجل دخولك وكمل رحلتك معانا.</p>
+      <h1 class="panel-title">أهلًا بعودتك إلى طَفْرة!</h1>
+      <p class="panel-subtitle">سجّل دخولك لحفظ حلقاتك المفضلة والمشاركة في التعليقات.</p>
 
       <form id="loginForm" novalidate>
         <div class="field-group">
           <label class="field-label" for="loginEmail">البريد الإلكتروني</label>
           <div class="input-box">
-            <input type="email" id="loginEmail" class="input-control" placeholder="name@example.com" autocomplete="email" />
+            <input type="email" id="loginEmail" class="input-control" dir="ltr" placeholder="name@example.com" autocomplete="email" />
           </div>
           <div class="error-text" id="loginEmailError"></div>
         </div>
@@ -494,7 +281,7 @@
         <div class="field-group">
           <label class="field-label" for="loginPassword">كلمة المرور</label>
           <div class="input-box">
-            <input type="password" id="loginPassword" class="input-control has-toggle" placeholder="••••••••" autocomplete="current-password" />
+            <input type="password" id="loginPassword" class="input-control has-toggle" dir="ltr" placeholder="••••••••" autocomplete="current-password" />
             <button type="button" class="eye-toggle" data-target="loginPassword" aria-label="إظهار أو إخفاء كلمة المرور"></button>
           </div>
           <div class="error-text" id="loginPasswordError"></div>
@@ -514,14 +301,14 @@
 
       <div class="card-footer-switch">
         ليس لديك حساب؟
-        <button type="button" class="inline-link" id="toSignupLink">أنشئ حسابًا جديدًا.</button>
+        <button type="button" class="inline-link" id="toSignupLink">أنشئ حسابًا جديدًا</button>
       </div>
     </section>
 
-    <!-- 2. نموذج إنشاء حساب جديد -->
+    <!-- Signup Panel -->
     <section class="form-panel" id="signupPanel" role="tabpanel" aria-labelledby="tabSignup">
       <h1 class="panel-title">إنشاء حساب جديد</h1>
-      <p class="panel-subtitle">أنشئ حسابك وابدأ مشاركة صوتك وحكايتك.</p>
+      <p class="panel-subtitle">انضم لمجتمع مستمعي طَفْرة وابدأ رحلتك.</p>
 
       <form id="signupForm" novalidate>
         <div class="row-2">
@@ -532,11 +319,10 @@
             </div>
             <div class="error-text" id="fullNameError"></div>
           </div>
-
           <div class="field-group">
             <label class="field-label" for="ageInput">العمر</label>
             <div class="input-box">
-              <input type="number" id="ageInput" class="input-control" min="10" max="99" placeholder="العمر" />
+              <input type="number" id="ageInput" class="input-control" min="10" max="100" placeholder="العمر" />
             </div>
             <div class="error-text" id="ageError"></div>
           </div>
@@ -546,15 +332,14 @@
           <div class="field-group">
             <label class="field-label" for="signupEmail">البريد الإلكتروني</label>
             <div class="input-box">
-              <input type="email" id="signupEmail" class="input-control" placeholder="name@example.com" autocomplete="email" />
+              <input type="email" id="signupEmail" class="input-control" dir="ltr" placeholder="name@example.com" autocomplete="email" />
             </div>
             <div class="error-text" id="signupEmailError"></div>
           </div>
-
           <div class="field-group">
             <label class="field-label" for="phoneInput">رقم الهاتف</label>
             <div class="input-box">
-              <input type="tel" id="phoneInput" class="input-control" placeholder="01xxxxxxxxx" autocomplete="tel" />
+              <input type="tel" id="phoneInput" class="input-control" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel" />
             </div>
             <div class="error-text" id="phoneError"></div>
           </div>
@@ -578,11 +363,10 @@
             </div>
             <div class="error-text" id="signupPasswordError"></div>
           </div>
-
           <div class="field-group">
             <label class="field-label" for="confirmPassword">تأكيد كلمة المرور</label>
             <div class="input-box">
-              <input type="password" id="confirmPassword" class="input-control has-toggle" placeholder="أعد كلمة المرور" autocomplete="new-password" />
+              <input type="password" id="confirmPassword" class="input-control has-toggle" dir="ltr" placeholder="أعد كلمة المرور" autocomplete="new-password" />
               <button type="button" class="eye-toggle" data-target="confirmPassword" aria-label="إظهار أو إخفاء تأكيد كلمة المرور"></button>
             </div>
             <div class="error-text" id="confirmPasswordError"></div>
@@ -608,518 +392,11 @@
     </section>
   </main>
 
-  <!-- =====================================================================
-       [SECTION 3: script.js] - منطق التبديل والتحقق والمحاكاة بـ localStorage
-  ===================================================================== -->
-  <script type="text/plain" id="legacyAuthScript">
-    const DB_USERS_KEY = "tsv_auth_users";
-    const DB_SESSION_KEY = "tsv_auth_session";
-    const DB_REMEMBER_KEY = "tsv_auth_remember_email";
-
-    const modeSwitch = document.getElementById("modeSwitch");
-    const tabLogin = document.getElementById("tabLogin");
-    const tabSignup = document.getElementById("tabSignup");
-    const loginPanel = document.getElementById("loginPanel");
-    const signupPanel = document.getElementById("signupPanel");
-    const toSignupLink = document.getElementById("toSignupLink");
-    const toLoginLink = document.getElementById("toLoginLink");
-
-    function setActiveMode(mode) {
-      const isLogin = mode === "login";
-      modeSwitch.dataset.mode = mode;
-      tabLogin.classList.toggle("active", isLogin);
-      tabSignup.classList.toggle("active", !isLogin);
-      tabLogin.setAttribute("aria-selected", String(isLogin));
-      tabSignup.setAttribute("aria-selected", String(!isLogin));
-      loginPanel.classList.toggle("active", isLogin);
-      signupPanel.classList.toggle("active", !isLogin);
-    }
-
-    tabLogin.addEventListener("click", () => setActiveMode("login"));
-    tabSignup.addEventListener("click", () => setActiveMode("signup"));
-    toSignupLink.addEventListener("click", () => setActiveMode("signup"));
-    toLoginLink.addEventListener("click", () => setActiveMode("login"));
-
-    // أيقونات العين SVG التفاعلية لإظهار وإخفاء كلمة المرور
-    const EYE_OPEN_SVG = `
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
-        <circle cx="12" cy="12" r="3"/>
-      </svg>`;
-
-    const EYE_OFF_SVG = `
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/>
-        <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/>
-        <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/>
-        <path d="m2 2 20 20"/>
-      </svg>`;
-
-    document.querySelectorAll(".eye-toggle").forEach((btn) => {
-      btn.innerHTML = EYE_OPEN_SVG;
-      btn.addEventListener("click", () => {
-        const input = document.getElementById(btn.dataset.target);
-        if (!input) return;
-        const show = input.type === "password";
-        input.type = show ? "text" : "password";
-        btn.innerHTML = show ? EYE_OFF_SVG : EYE_OPEN_SVG;
-      });
-    });
-
-    // مؤشر قوة كلمة المرور بـ 4 مراحل ملونة
-    const signupPasswordInput = document.getElementById("signupPassword");
-    const strengthSegments = document.querySelectorAll("#strengthSegments .strength-seg");
-    const strengthCaption = document.getElementById("strengthCaption");
-
-    signupPasswordInput.addEventListener("input", () => {
-      const value = signupPasswordInput.value;
-      let score = 0;
-      if (value.length >= 8) score += 1;
-      if (/[A-Z]/.test(value)) score += 1;
-      if (/[0-9]/.test(value)) score += 1;
-      if (/[^A-Za-z0-9]/.test(value)) score += 1;
-
-      const colors = ["rgba(148, 163, 184, 0.18)", "#fb7185", "#f97316", "#facc15", "#34d399"];
-      const labels = ["قوة كلمة المرور", "ضعيفة", "متوسطة", "جيدة", "قوية جدًا"];
-
-      strengthSegments.forEach((seg, index) => {
-        seg.style.backgroundColor = index < score ? colors[score] : colors[0];
-      });
-      strengthCaption.textContent = labels[score];
-    });
-    });
-
-    // مؤشر قوة كلمة المرور (4 شرائح)
-    const signupPassword = document.getElementById("signupPassword");
-    const strengthSegments = document.querySelectorAll("#strengthSegments .strength-seg");
-    const strengthLabel = document.getElementById("strengthLabel");
-
-    signupPassword.addEventListener("input", () => {
-      const val = signupPassword.value;
-      let score = 0;
-      if (val.length >= 8) score++;
-      if (/[A-Z]/.test(val)) score++;
-      if (/[0-9]/.test(val)) score++;
-      if (/[^A-Za-z0-9]/.test(val)) score++;
-
-      const palette = ["#e2e8f0", "#ef4444", "#f97316", "#eab308", "#16a34a"];
-      const texts = ["قوة كلمة المرور", "ضعيفة", "متوسطة", "جيدة", "قوية جدًا"];
-
-      strengthSegments.forEach((seg, idx) => {
-        seg.style.backgroundColor = idx < score ? palette[score] : "#e2e8f0";
-      });
-      strengthLabel.textContent = texts[score];
-    });
-
-    function getStoredUsers() {
-      if (!Number.isInteger(age) || age < 10 || age > 99) {
-        setFieldState(ageInput, ageErr, "يرجى إدخال عمر صحيح (10 - 99).");
-        valid = false;
-      } else {
-        setFieldState(ageInput, ageErr, "");
-      }
-    }
-
-    function saveStoredUsers(users) {
-      localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
-    }
-
-    function setBanner(el, type, text) {
-      el.className = `status-banner show ${type}`;
-      el.textContent = text;
-    }
-
-    function clearBanner(el) {
-      el.className = "status-banner";
-      el.textContent = "";
-    }
-
-    function setValidation(inputEl, errorEl, message) {
-      if (message) {
-        inputEl.classList.add("invalid");
-        errorEl.textContent = message;
-      } else {
-        inputEl.classList.remove("invalid");
-        errorEl.textContent = "";
-      }
-    }
-
-    // استرجاع البريد المحفوظ
-    const rememberedEmail = localStorage.getItem(STORAGE_REMEMBER_KEY);
-    if (rememberedEmail) {
-      document.getElementById("loginEmail").value = rememberedEmail;
-      document.getElementById("rememberMe").checked = true;
-    }
-
-    // تنبيه نسيت كلمة المرور
-    document.getElementById("forgotPassBtn").addEventListener("click", () => {
-      const status = document.getElementById("loginStatus");
-      setBanner(status, "info", "إرسال رابط استعادة كلمة المرور يتطلب ربط الخادم الخلفي (Backend) في المرحلة القادمة.");
-    });
-
-    // إرسال نموذج تسجيل الدخول
-    document.getElementById("loginForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-
-      const emailEl = document.getElementById("loginEmail");
-      const passEl = document.getElementById("loginPassword");
-      const emailErr = document.getElementById("loginEmailError");
-      const passErr = document.getElementById("loginPasswordError");
-      const statusEl = document.getElementById("loginStatus");
-      const submitBtn = document.getElementById("loginSubmitBtn");
-
-      const email = emailEl.value.trim().toLowerCase();
-      const password = passEl.value;
-
-      clearBanner(statusEl);
-      let isValid = true;
-
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        setValidation(emailEl, emailErr, "البريد الإلكتروني غير صحيح.");
-        isValid = false;
-      } else {
-        setValidation(emailEl, emailErr, "");
-      }
-
-      if (!password) {
-        setValidation(passEl, passErr, "يرجى إدخال كلمة المرور.");
-        isValid = false;
-      } else {
-        setValidation(passEl, passErr, "");
-      }
-
-      if (!isValid) return;
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = "جاري التحقق...";
-
-      setTimeout(() => {
-        const users = getStoredUsers();
-        const matched = users.find((u) => u.email === email && u.password === password);
-
-        submitBtn.disabled = false;
-        submitBtn.textContent = "تسجيل الدخول";
-
-        if (!matched) {
-          setBanner(statusEl, "error", "البريد الإلكتروني أو كلمة المرور غير صحيحة.");
-          return;
-        }
-
-        if (document.getElementById("rememberMe").checked) {
-          localStorage.setItem(STORAGE_REMEMBER_KEY, email);
-        } else {
-          localStorage.removeItem(STORAGE_REMEMBER_KEY);
-        }
-
-        localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify({
-          name: matched.name,
-          email: matched.email,
-          loggedInAt: new Date().toISOString()
-        }));
-
-        setBanner(statusEl, "success", `تم تسجيل الدخول بنجاح، أهلًا بعودتك يا ${matched.name}!`);
-      }, 600);
-    });
-
-    // إرسال نموذج إنشاء حساب جديد
-    document.getElementById("signupForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-
-      const nameEl = document.getElementById("fullName");
-      const ageEl = document.getElementById("ageInput");
-      const emailEl = document.getElementById("signupEmail");
-      const phoneEl = document.getElementById("phoneInput");
-      const passEl = document.getElementById("signupPassword");
-      const confirmEl = document.getElementById("confirmPassword");
-      const termsEl = document.getElementById("termsCheckbox");
-
-      const nameErr = document.getElementById("fullNameError");
-      const ageErr = document.getElementById("ageError");
-      const emailErr = document.getElementById("signupEmailError");
-      const phoneErr = document.getElementById("phoneError");
-      const passErr = document.getElementById("signupPasswordError");
-      const confirmErr = document.getElementById("confirmPasswordError");
-      const termsErr = document.getElementById("termsError");
-
-      const statusEl = document.getElementById("signupStatus");
-      const submitBtn = document.getElementById("signupSubmitBtn");
-
-      const name = nameEl.value.trim();
-      const age = Number(ageEl.value);
-      const email = emailEl.value.trim().toLowerCase();
-      const phone = phoneEl.value.trim();
-      const password = passEl.value;
-      const confirm = confirmEl.value;
-      const agreed = termsEl.checked;
-
-      clearBanner(statusEl);
-      let isValid = true;
-
-      if (name.length < 2) {
-        setValidation(nameEl, nameErr, "يرجى إدخال الاسم الكامل.");
-        isValid = false;
-      } else {
-        setValidation(nameEl, nameErr, "");
-      }
-
-      if (!Number.isInteger(age) || age < 10 || age > 100) {
-        setValidation(ageEl, ageErr, "يرجى إدخال عمر صحيح.");
-        isValid = false;
-      } else {
-        setValidation(ageEl, ageErr, "");
-      }
-
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        setValidation(emailEl, emailErr, "البريد الإلكتروني غير صحيح.");
-        isValid = false;
-      } else {
-        setValidation(emailEl, emailErr, "");
-      }
-
-      if (!/^[0-9+\-\s]{8,15}$/.test(phone)) {
-        setValidation(phoneEl, phoneErr, "رقم الهاتف غير صحيح.");
-        isValid = false;
-      } else {
-        setValidation(phoneEl, phoneErr, "");
-      }
-
-      if (password.length < 8) {
-        setValidation(passEl, passErr, "كلمة المرور قصيرة جدًا (8 أحرف على الأقل).");
-        isValid = false;
-      } else {
-        setValidation(passEl, passErr, "");
-      }
-
-      if (!confirm || password !== confirm) {
-        setValidation(confirmEl, confirmErr, "كلمتا المرور غير متطابقتين.");
-        isValid = false;
-      } else {
-        setValidation(confirmEl, confirmErr, "");
-      }
-
-      if (!agreed) {
-        termsErr.textContent = "يرجى الموافقة على شروط الاستخدام وسياسة الخصوصية.";
-        isValid = false;
-      } else {
-        termsErr.textContent = "";
-      }
-
-      if (!isValid) return;
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = "جاري إنشاء الحساب...";
-
-      setTimeout(() => {
-        const users = getStoredUsers();
-        if (users.some((u) => u.email === email)) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "إنشاء حساب";
-          setValidation(emailEl, emailErr, "هذا البريد الإلكتروني مستخدم بالفعل.");
-          return;
-        }
-
-        const newUser = {
-          name,
-          age,
-          email,
-          phone,
-          password,
-          createdAt: new Date().toISOString()
-        };
-
-        users.push(newUser);
-        saveStoredUsers(users);
-        localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify({
-          name: newUser.name,
-          email: newUser.email,
-          profileCompleted: false
-        }));
-
-        submitBtn.disabled = false;
-        submitBtn.textContent = "إنشاء حساب";
-        setBanner(
-          statusEl,
-          "success",
-          "أهلًا بيك في THANAWeya Voice! حسابك جاهز، ابدأ رحلتك."
-        );
-      }, 650);
-    });
-  </script>
-  <script>
-    const USERS_KEY = 'tsv_auth_users';
-    const SESSION_KEY = 'tsv_auth_session';
-    const REMEMBER_KEY = 'tsv_auth_remember_email';
-
-    const modeSwitch = document.getElementById('modeSwitch');
-    const tabLogin = document.getElementById('tabLogin');
-    const tabSignup = document.getElementById('tabSignup');
-    const loginPanel = document.getElementById('loginPanel');
-    const signupPanel = document.getElementById('signupPanel');
-
-    function setActiveMode(mode) {
-      const isLogin = mode === 'login';
-      modeSwitch.dataset.mode = mode;
-      tabLogin.classList.toggle('active', isLogin);
-      tabSignup.classList.toggle('active', !isLogin);
-      tabLogin.setAttribute('aria-selected', String(isLogin));
-      tabSignup.setAttribute('aria-selected', String(!isLogin));
-      loginPanel.classList.toggle('active', isLogin);
-      signupPanel.classList.toggle('active', !isLogin);
-    }
-
-    tabLogin.addEventListener('click', () => setActiveMode('login'));
-    tabSignup.addEventListener('click', () => setActiveMode('signup'));
-    document.getElementById('toSignupLink').addEventListener('click', () => setActiveMode('signup'));
-    document.getElementById('toLoginLink').addEventListener('click', () => setActiveMode('login'));
-
-    document.querySelectorAll('.eye-toggle').forEach((button) => {
-      button.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>';
-      button.addEventListener('click', () => {
-        const input = document.getElementById(button.dataset.target);
-        if (!input) return;
-        input.type = input.type === 'password' ? 'text' : 'password';
-      });
-    });
-
-    function getUsers() {
-      try {
-        return JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
-      } catch {
-        return [];
-      }
-    }
-
-    function saveUsers(users) {
-      localStorage.setItem(USERS_KEY, JSON.stringify(users));
-    }
-
-    function showAlert(element, type, message) {
-      element.className = `alert-box show ${type}`;
-      element.textContent = message;
-    }
-
-    function setFieldState(input, error, message) {
-      input.classList.toggle('is-invalid', Boolean(message));
-      error.textContent = message || '';
-    }
-
-    const loginAlert = document.getElementById('loginAlert');
-    const rememberedEmail = localStorage.getItem(REMEMBER_KEY);
-    if (rememberedEmail) {
-      document.getElementById('loginEmail').value = rememberedEmail;
-      document.getElementById('rememberMe').checked = true;
-    }
-
-    document.getElementById('forgotPasswordBtn').addEventListener('click', () => {
-      showAlert(loginAlert, 'info', 'سيتم ربط استعادة كلمة المرور بالخادم في النسخة المتصلة.');
-    });
-
-    document.getElementById('loginForm').addEventListener('submit', (event) => {
-      event.preventDefault();
-      const emailInput = document.getElementById('loginEmail');
-      const passwordInput = document.getElementById('loginPassword');
-      const emailError = document.getElementById('loginEmailError');
-      const passwordError = document.getElementById('loginPasswordError');
-      const email = emailInput.value.trim().toLowerCase();
-      const password = passwordInput.value;
-      let valid = true;
-
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        setFieldState(emailInput, emailError, 'البريد الإلكتروني غير صحيح.');
-        valid = false;
-      } else setFieldState(emailInput, emailError, '');
-
-      if (!password) {
-        setFieldState(passwordInput, passwordError, 'يرجى إدخال كلمة المرور.');
-        valid = false;
-      } else setFieldState(passwordInput, passwordError, '');
-      if (!valid) return;
-
-      const matched = getUsers().find((user) => user.email === email && user.password === password);
-      if (!matched) {
-        showAlert(loginAlert, 'error', 'البريد الإلكتروني أو كلمة المرور غير صحيحة.');
-        return;
-      }
-      if (matched.status === 'معطل') {
-        showAlert(loginAlert, 'error', 'تم منع هذا الحساب من الدخول إلى المنصة.');
-        return;
-      }
-
-      if (document.getElementById('rememberMe').checked) {
-        localStorage.setItem(REMEMBER_KEY, email);
-      } else {
-        localStorage.removeItem(REMEMBER_KEY);
-      }
-
-      localStorage.setItem(SESSION_KEY, JSON.stringify(matched));
-      showAlert(loginAlert, 'success', `تم تسجيل الدخول بنجاح، أهلًا بيك يا ${matched.name}!`);
-      setTimeout(() => window.location.href = 'index.html', 600);
-    });
-
-    const signupPassword = document.getElementById('signupPassword');
-    const strengthSegments = [...document.querySelectorAll('#strengthSegments .strength-seg')];
-    const strengthCaption = document.getElementById('strengthCaption');
-    signupPassword.addEventListener('input', () => {
-      const value = signupPassword.value;
-      let score = 0;
-      if (value.length >= 8) score++;
-      if (/[A-Z]/.test(value)) score++;
-      if (/[0-9]/.test(value)) score++;
-      if (/[^A-Za-z0-9]/.test(value)) score++;
-      const colors = ['rgba(148,163,184,.18)', '#fb7185', '#f97316', '#facc15', '#34d399'];
-      const labels = ['قوة كلمة المرور', 'ضعيفة', 'متوسطة', 'جيدة', 'قوية جدًا'];
-      strengthSegments.forEach((segment, index) => {
-        segment.style.backgroundColor = index < score ? colors[score] : colors[0];
-      });
-      strengthCaption.textContent = labels[score];
-    });
-
-    document.getElementById('signupForm').addEventListener('submit', (event) => {
-      event.preventDefault();
-      const nameInput = document.getElementById('fullName');
-      const ageInput = document.getElementById('ageInput');
-      const emailInput = document.getElementById('signupEmail');
-      const phoneInput = document.getElementById('phoneInput');
-      const passwordInput = document.getElementById('signupPassword');
-      const confirmInput = document.getElementById('confirmPassword');
-      const termsInput = document.getElementById('termsCheckbox');
-      const signupAlert = document.getElementById('signupAlert');
-      const name = nameInput.value.trim();
-      const age = Number(ageInput.value);
-      const email = emailInput.value.trim().toLowerCase();
-      const phone = phoneInput.value.trim();
-      const password = passwordInput.value;
-      let valid = true;
-
-      setFieldState(nameInput, document.getElementById('fullNameError'), name ? '' : 'يرجى إدخال الاسم.');
-      if (!name) valid = false;
-      setFieldState(ageInput, document.getElementById('ageError'), age >= 10 && age <= 99 ? '' : 'العمر يجب أن يكون من 10 إلى 99.');
-      if (age < 10 || age > 99) valid = false;
-      setFieldState(emailInput, document.getElementById('signupEmailError'), /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : 'البريد الإلكتروني غير صحيح.');
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) valid = false;
-      setFieldState(phoneInput, document.getElementById('phoneError'), phone ? '' : 'يرجى إدخال رقم الهاتف.');
-      if (!phone) valid = false;
-      setFieldState(passwordInput, document.getElementById('signupPasswordError'), password.length >= 8 ? '' : 'كلمة المرور يجب أن تكون 8 أحرف على الأقل.');
-      if (password.length < 8) valid = false;
-      setFieldState(confirmInput, document.getElementById('confirmPasswordError'), confirmInput.value === password ? '' : 'كلمتا المرور غير متطابقتين.');
-      if (confirmInput.value !== password) valid = false;
-      document.getElementById('termsError').textContent = termsInput.checked ? '' : 'يرجى الموافقة على الشروط.';
-      if (!termsInput.checked) valid = false;
-
-      if (!valid) return;
-      if (getUsers().some((user) => user.email === email)) {
-        setFieldState(emailInput, document.getElementById('signupEmailError'), 'هذا البريد الإلكتروني مستخدم بالفعل.');
-        return;
-      }
-
-      const newUser = { name, age, email, phone, password, createdAt: new Date().toISOString(), watched: [], saved: [] };
-      const users = getUsers();
-      users.push(newUser);
-      saveUsers(users);
-      localStorage.setItem(SESSION_KEY, JSON.stringify(newUser));
-      showAlert(signupAlert, 'success', 'تم إنشاء حسابك بنجاح!');
-      setTimeout(() => window.location.href = 'index.html', 600);
-    });
-  </script>
+  <a href="index.html" class="back-home-link">→ العودة إلى الصفحة الرئيسية</a>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/auth.js"></script>
 </body>
 </html>
